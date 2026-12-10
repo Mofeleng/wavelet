@@ -1,5 +1,4 @@
 import websockets
-import asyncio
 import json
 
 from websockets import ClientConnection
@@ -85,6 +84,6 @@ class DeepgramSTT(BaseSTTService):
 
     async def close(self):
         self.stop_event.set()
-        
+
         if self.ws:
             await self.ws.close()
