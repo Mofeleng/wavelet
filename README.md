@@ -4,16 +4,12 @@
   <p><strong>A modular, end-to-end voice AI framework for Python.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/pypi/v/wavelet" alt="PyPI Version" />
-    <img src="https://img.shields.io/pypi/pyversions/wavelet" alt="Python Versions" />
+    <!--<img src="https://img.shields.io/pypi/v/wavelet" alt="PyPI Version" />
+    <img src="https://img.shields.io/pypi/pyversions/wavelet" alt="Python Versions" /> -->
+    <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/github/license/Mofeleng/wavelet" alt="License" />
   </p>
 
-  <p>
-    <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/Deepgram-13EF93?logo=deepgram&logoColor=black" alt="Deepgram" />
-    <img src="https://img.shields.io/badge/Twilio-F22F46?logo=twilio&logoColor=white" alt="Twilio" />
-  </p>
 </div>
 
 # Wavelet
