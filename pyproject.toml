@@ -1,9 +1,15 @@
 [project]
 name = "wavelet"
 version = "0.1.0"
-description = "Add your description here"
+description = "End to end modular voice agent framework"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.165.0",
+    "asyncio>=4.0.0",
+    "langchain>=1.6.0",
+    "langchain-deepseek>=1.2.1",
+    "websockets>=17.4",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
