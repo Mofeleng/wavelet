@@ -41,16 +41,15 @@ Each pipeline component is defined by an abstract base class (ABC), establishing
 
 ```text
 wavelet/
-├── assets/
-│   └── logo.svg
-│
 ├── src/
+|   ├── assets/
+|   |   ├── logo.svg
 │   └── wavelet/
 │       ├── models/
-│       │   ├── base_stt_service.py
-│       │   ├── base_tts_service.py
-│       │   ├── base_agent_service.py
-│       │   └── base_transport_service.py
+│       │   ├── stt.py
+│       │   ├── tts.py
+│       │   ├── agent.py
+│       │   └── transport.py
 │       │
 │       ├── plugins/
 │       │   ├── stt/
@@ -98,14 +97,6 @@ Converts the agent's generated response into audio for delivery to the caller.
 **4. Transport**
 
 Handles the communication layer between the application and the caller, managing audio input and output through the selected transport provider.
-
-## Installation
-
-Wavelet can be installed using [uv](https://docs.astral.sh/uv/):
-
-```bash
-uv add wavelet
-```
 
 ## Quick Start
 
