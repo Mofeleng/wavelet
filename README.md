@@ -1,14 +1,12 @@
  <div align="center">
-  <img src="assets/logo.svg" width="180" alt="Wavelet Logo" />
-
-  <h1>Wavelet</h1>
+  <img src="src/assets/logo.svg" width="180" alt="Wavelet Logo" />
 
   <p><strong>A modular, end-to-end voice AI framework for Python.</strong></p>
 
   <p>
     <img src="https://img.shields.io/pypi/v/wavelet" alt="PyPI Version" />
     <img src="https://img.shields.io/pypi/pyversions/wavelet" alt="Python Versions" />
-    <img src="https://img.shields.io/github/license/OWNER/REPO" alt="License" />
+    <img src="https://img.shields.io/github/license/Mofeleng/wavelet" alt="License" />
   </p>
 
   <p>
