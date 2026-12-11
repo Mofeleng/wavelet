@@ -10,3 +10,6 @@ dependencies = [
     "langchain-deepseek>=1.2.1",
     "websockets>=17.4",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]

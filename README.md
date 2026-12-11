@@ -1,3 +1,23 @@
+ <div align="center">
+  <img src="assets/logo.svg" width="180" alt="Wavelet Logo" />
+
+  <h1>Wavelet</h1>
+
+  <p><strong>A modular, end-to-end voice AI framework for Python.</strong></p>
+
+  <p>
+    <img src="https://img.shields.io/pypi/v/wavelet" alt="PyPI Version" />
+    <img src="https://img.shields.io/pypi/pyversions/wavelet" alt="Python Versions" />
+    <img src="https://img.shields.io/github/license/OWNER/REPO" alt="License" />
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Deepgram-13EF93?logo=deepgram&logoColor=black" alt="Deepgram" />
+    <img src="https://img.shields.io/badge/Twilio-F22F46?logo=twilio&logoColor=white" alt="Twilio" />
+  </p>
+</div>
+
 # Wavelet
 
 **A modular, end-to-end voice AI framework for Python.**
@@ -12,7 +32,8 @@ Rather than locking developers into a single provider or agent implementation, W
 
 - **Modular architecture:** Independently configurable STT, TTS, agent, and transport components.
 - **Provider flexibility:** Integrate different AI and telephony providers through a consistent interface.
-- **Custom AI agents:** Bring your own agent implementation using LangChain's `Runnable` interface.
+- **Framework independence:** Build custom agents using any framework or implementation of your choice.
+- **Default agent implementation:** Includes a LangChain Runnable-based agent for easy integration with LangGraph and other compatible implementations.
 - **Extensible plugin system:** Implement custom providers without modifying the core pipeline.
 - **Unified orchestration:** Coordinate the complete voice interaction lifecycle through a single pipeline.
 
@@ -20,34 +41,40 @@ Rather than locking developers into a single provider or agent implementation, W
 
 Wavelet separates its core orchestration logic from provider-specific implementations.
 
-Each component is defined by an abstract base class (ABC), establishing a common interface that provider implementations must follow.
+Each pipeline component is defined by an abstract base class (ABC), establishing a common interface that implementations must follow.
 
 ### Project Structure
 
 ```text
-root/
-├── wavelet/
-│   ├── models/
-│   │   ├── base_stt_service.py
-│   │   ├── base_tts_service.py
-│   │   ├── base_agent_service.py
-│   │   └── base_transport_service.py
-│   │
-│   ├── plugins/
-│   │   ├── stt/
-│   │   │   └── deepgram.py
-│   │   ├── tts/
-│   │   │   └── deepgram.py
-│   │   ├── agent/
-│   │   │   └── voice_agent.py
-│   │   └── transport/
-│   │       └── twilio.py
-│   │
-│   ├── pipeline.py
-│   └── __init__.py
+wavelet/
+├── assets/
+│   └── logo.svg
 │
+├── src/
+│   └── wavelet/
+│       ├── models/
+│       │   ├── base_stt_service.py
+│       │   ├── base_tts_service.py
+│       │   ├── base_agent_service.py
+│       │   └── base_transport_service.py
+│       │
+│       ├── plugins/
+│       │   ├── stt/
+│       │   │   └── deepgram.py
+│       │   ├── tts/
+│       │   │   └── deepgram.py
+│       │   ├── agent/
+│       │   │   └── voice_agent.py
+│       │   └── transport/
+│       │       └── twilio.py
+│       │
+│       ├── pipeline.py
+│       └── __init__.py
+│
+├── tests/
 ├── pyproject.toml
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
 ### Core Components
@@ -66,7 +93,9 @@ Converts incoming audio into text. Implementations are responsible for integrati
 
 **2. Agent**
 
-Processes recognized speech and generates an appropriate response. Wavelet accepts a custom agent built around a LangChain `Runnable`, allowing developers to bring their own chains, graphs, or other compatible implementations.
+Processes recognized speech and generates an appropriate response.
+
+Wavelet provides a default agent implementation based on LangChain's `Runnable` interface. However, developers can implement their own agents by extending `BaseAgentService`, without depending on LangChain or LangGraph.
 
 **3. Text-to-Speech (TTS)**
 
@@ -142,31 +171,50 @@ The pipeline brings these components together to handle the voice interaction li
 
 Wavelet does not prescribe how your AI agent should be implemented.
 
-Instead, it accepts a LangChain `Runnable`, giving developers the flexibility to build their own conversational logic using LangChain, LangGraph, or compatible implementations.
+The framework defines an abstract agent interface, `BaseAgentService`, which establishes the contract that agent implementations must follow.
 
-For example, you can create a conversational agent using LangGraph:
+Wavelet also provides a default implementation, `VoiceAgent`, which integrates with LangChain's `Runnable` interface. This allows developers to use LangChain chains, LangGraph graphs, or other compatible implementations as their conversational agent.
 
-```python
-from langgraph.graph import StateGraph
+However, developers are not required to use the default implementation or any particular agent framework.
 
-# Define your graph and its nodes
-builder = StateGraph(YourAgentState)
+You can build your own agent by extending `BaseAgentService` and implementing its required abstract methods.
 
-# Add nodes and edges
-# ...
+### Using the Default Agent
 
-graph = builder.compile()
-```
-
-Pass the compiled graph to Wavelet's `VoiceAgent` plugin:
+For developers using LangChain or LangGraph, Wavelet provides `VoiceAgent` out of the box.
 
 ```python
+from wavelet.plugins.agent import VoiceAgent
+
 agent = VoiceAgent(
-    graph=graph
+    graph=your_runnable_graph
 )
 ```
 
-This separation allows the agent's business logic to evolve independently of the voice infrastructure.
+### Implementing a Custom Agent
+
+Alternatively, you can create your own agent implementation:
+
+```python
+from wavelet.models import BaseAgentService
+
+
+class CustomAgent(BaseAgentService):
+
+    # Implement the required abstract methods
+    ...
+```
+
+Your custom implementation can use any underlying technology, including:
+
+- Custom Python logic.
+- LangGraph or other agent frameworks.
+- Custom state machines.
+- External AI services and APIs.
+
+Both the default and custom implementations can be passed directly into `WaveletVoicePipeline`.
+
+This separation allows developers to control their agent's architecture and business logic independently of the voice infrastructure.
 
 ## Extending Wavelet
 
@@ -205,7 +253,7 @@ Wavelet currently includes the following implementations:
 |---|---|---|
 | STT | Deepgram | `DeepgramSTT` |
 | TTS | Deepgram | `DeepgramTTS` |
-| Agent | Custom Runnable | `VoiceAgent` |
+| Agent | LangChain Runnable | `VoiceAgent` |
 | Transport | Twilio | `TwilioTransport` |
 
 More integrations can be added as the framework evolves.
@@ -245,7 +293,7 @@ Before submitting a pull request:
 
 ## License
 
-[Specify your license here.]
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
