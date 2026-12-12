@@ -6,7 +6,7 @@ from asyncio import Task, Queue, CancelledError, QueueEmpty
 from websockets import ClientConnection
 from websockets.exceptions import ConnectionClosed
 
-from src.wavelet.models import BaseTTSService
+from wavelet.models import BaseTTSService
 
 class DeepgramTTS(BaseTTSService):
     def __init__(

@@ -2,7 +2,7 @@ import json
 import base64
 
 from fastapi import WebSocket, WebSocketDisconnect
-from src.wavelet.models import BaseTransportService
+from wavelet.models import BaseTransportService
 
 class TwilioTransport(BaseTransportService):
     def __init__(self, ws: WebSocket):
