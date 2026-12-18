@@ -1,6 +1,6 @@
 import re
 
-from src.wavelet.models import BaseAgentService
+from wavelet.models import BaseAgentService
 from langchain.messages import HumanMessage
 
 from langchain_core.runnables import Runnable

@@ -5,7 +5,7 @@ from websockets import ClientConnection
 from websockets.exceptions import ConnectionClosed
 from asyncio import Event, CancelledError
 
-from src.wavelet.models import BaseSTTService
+from wavelet.models import BaseSTTService
 
 class DeepgramSTT(BaseSTTService):
     def __init__(

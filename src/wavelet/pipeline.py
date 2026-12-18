@@ -1,7 +1,7 @@
 import asyncio
 from asyncio import Task, CancelledError
 
-from src.wavelet.models import (
+from wavelet.models import (
     BaseAgentService,
     BaseSTTService,
     BaseTransportService,
