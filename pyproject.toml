@@ -1,16 +1,11 @@
 [project]
-name = "wavelet"
+name = "wavelet-voice"
 version = "0.1.0"
 description = "End to end modular voice agent framework"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "asyncio>=4.0.0",
-    "fastapi>=0.168.0",
     "langchain>=1.6.0",
-    "langchain-deepseek>=1.2.1",
-    "pytest>=9.2.0",
-    "python-dotenv>=1.2.4",
     "websockets>=17.4",
 ]
 
@@ -24,5 +19,13 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "fastapi>=0.168.3",
+    "langchain-deepseek>=1.2.1",
+    "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "python-dotenv>=1.2.4",
 ]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
