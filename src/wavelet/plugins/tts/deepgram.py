@@ -57,12 +57,17 @@ class DeepgramTTS(BaseTTSService):
 
         self._reader_task = asyncio.create_task(self._read_ws_loop())
 
+    async def send_transcript(self, text):
+        if self.ws and text:
+            payload = json.dumps({"type": "Speak", "text": text})
+            await self.ws.send(payload)
+            
     async def flush(self):
         """Forces the Deepgram TTS to synthesize buffered text immediately."""
         if self.ws:
             await self.ws.send(json.dumps({"type": "Flush"}))
 
-    async def clear(self):
+    async def clear_buffer(self):
         """Clears all locally queued audio and tells Deepgram to stop audio output."""
         while not self.audio_queue.empty():
             try:

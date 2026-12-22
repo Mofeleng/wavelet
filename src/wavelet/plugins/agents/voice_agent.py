@@ -41,5 +41,5 @@ class VoiceAgent(BaseAgentService):
 
                 buffer = parts[-1]
 
-            if buffer.strip():
-                yield buffer.strip()
+        if buffer.strip():
+            yield buffer.strip()
