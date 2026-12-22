@@ -31,6 +31,34 @@ Rather than locking developers into a single provider or agent implementation, W
 - **Extensible plugin system:** Implement custom providers without modifying the core pipeline.
 - **Unified orchestration:** Coordinate the complete voice interaction lifecycle through a single pipeline.
 
+## Installation
+
+Wavelet is available on [PyPI](https://pypi.org/project/wavelet-voice/) and can be installed using `uv` or `pip`.
+
+### Requirements
+
+- Python 3.14 or higher
+
+### Using uv (Recommended)
+
+```bash
+uv add wavelet-voice
+```
+
+### Using pip
+
+```bash
+pip install wavelet-voice
+```
+
+Once installed, you can import Wavelet directly into your Python project:
+
+```python
+from wavelet import WaveletVoicePipeline
+```
+
+> **Note:** The package is distributed as `wavelet-voice` on PyPI, but is imported as `wavelet` in Python.
+
 ## Architecture
 
 Wavelet separates its core orchestration logic from provider-specific implementations.
