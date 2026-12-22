@@ -21,7 +21,7 @@ class TwilioTransport(BaseTransportService):
 
                     case "media":
                         payload = data["media"]["payload"]
-                        yield base64.decode(payload)
+                        yield base64.b64decode(payload)
 
                     case "closed":
                         break
